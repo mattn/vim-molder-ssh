@@ -1,3 +1,5 @@
+let s:ssh_cmd = get(g:, 'molder_ssh_cmd', 'ssh')
+
 " Parse ssh:// URL and return connection info
 function! s:parse_ssh_url(url) abort
   let l:match = matchlist(a:url, '^ssh://\(\([^@]\+\)@\)\?\([^/:]\+\)\(:\(\d\+\)\)\?\(/.*\)\?$')
@@ -23,7 +25,7 @@ endfunction
 
 " Build ssh command with port option
 function! s:build_ssh_cmd(info) abort
-  let l:cmd = 'ssh'
+  let l:cmd = s:ssh_cmd
   if !empty(a:info.port)
     let l:cmd .= ' -p ' . a:info.port
   endif
